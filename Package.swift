@@ -14,6 +14,7 @@ let package = Package(
   name: "QuickLayout",
   platforms: [
     .iOS(.v15),
+    .tvOS(.v15),
     .macCatalyst(.v15),
     .macOS(.v10_15),
     .visionOS(.v1),
@@ -36,7 +37,7 @@ let package = Package(
       name: "QuickLayout",
       dependencies: [
         "QuickLayoutMacro",
-        .target(name: "QuickLayoutBridge", condition: .when(platforms: [.iOS, .macCatalyst, .visionOS])),
+        .target(name: "QuickLayoutBridge", condition: .when(platforms: [.iOS, .tvOS, .macCatalyst, .visionOS])),
       ],
       path: "Sources/QuickLayout/QuickLayout",
       exclude: [
@@ -66,7 +67,7 @@ let package = Package(
       name: "QuickLayoutBridge",
       dependencies: [
         "FastResultBuilder",
-        .target(name: "QuickLayoutCore", condition: .when(platforms: [.iOS, .macCatalyst, .visionOS])),
+        .target(name: "QuickLayoutCore", condition: .when(platforms: [.iOS, .tvOS, .macCatalyst, .visionOS])),
       ],
       path: "Sources/QuickLayout/QuickLayoutBridge",
       exclude: [
